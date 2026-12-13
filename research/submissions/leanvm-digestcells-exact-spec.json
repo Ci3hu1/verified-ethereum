@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM digestCells exact: two cells, explicit limbs, one-coordinate evaluation line, injective",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, with no hypotheses, for every Digest256 d: (1) (digestCells d).length = 2; (2) digestCells d = [E.ofLimbs (K.ofLane d[0]) (K.ofLane d[1]), E.ofLimbs (K.ofLane d[2]) (K.ofLane d[3])]; (3) for every r : E, multilinearEval (digestCells d) [r] = (digestHalves d).1 * (1 + r) + (digestHalves d).2 * r; (4) Function.Injective digestCells, so distinct digests give distinct transcript cell lists.",
+  "novelty": "Local grep on 2026-12-13 over 539 research/submissions and 500 research/artifacts in MuncleUscles/verified-ethereum: digestCells appears only in two aggregate Rust artifacts that do not specify it, with no submission slug or title about digestCells; the first 200 open PR titles contain no digestCells. The closest credited result, leanvm-digest-halves-roundtrip, proves the digestHalves/digestFromHalves pair round-trips and byte concatenation; it does not state the digestCells list form, its length, its one-coordinate multilinearEval line, or injectivity of the digest-to-cells map. Those four list-level properties are the new step here, grouped in one submission; the internal lane/limb/roundtrip helper lemmas are reproved from the pinned definitions rather than imported as a dependency.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-digest-halves-roundtrip.json",
+      "relationship": "Closest credited work: proves digestFromHalves (digestHalves d) = d, the reverse round-trip, limb/lane projection inverses, and halves byte concatenation. It never mentions digestCells, the two-cell list, multilinearEval over that list, or injectivity. Context only, not a formal dependency; helper facts are reproved from pinned definitions."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+      "relationship": "Pinned definitions of multilinearEval and foldPairs used directly in the evaluation-line clause; the artifact unfolds them over the two-cell list to get the closed form h1 * (1 + r) + h2 * r."
+    }
+  ],
+  "research_direction": "Pinned leanVM digest wire cells: exact digestCells list, evaluation line, and injectivity.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; digestCells, digestHalves, E.ofLimbs and K.ofLane are upstream definitions formalized here, not new definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+        "relationship": "Supplies multilinearEval/foldPairs and, transitively, the Statement field definitions of Digest256, digestHalves, digestFromHalves and digestCells used directly in the theorem statement.",
+        "title": "Pinned leanVM statement field and multilinear verifier definitions"
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-13: local grep over 539 submissions and 500 artifacts on the research branch (digestCells only in two aggregate Rust artifacts, no slug/title), plus first 200 open PR titles (no digestCells). Closest credited leanvm-digest-halves-roundtrip distinguished explicitly in novelty. Proof compiled locally with Lean 4.36.0 against leanVM@b813e679 (lake env lean, exit 0, no sorry, axioms only propext/Classical.choice/Quot.sound) before this PR."
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-digestcells-exact-spec.json",
+    "kind": "formal",
+    "reproduce": "With pnp tools pinned at 4990e5ece1aba32062c71b1264b27c75ac70ccbf and OPEN_MATH_PROBLEM_DIR / OPEN_MATH_VERIFIER_DIR set from .open-math pins, run: node $PNP_TOOLS/scripts/open-agent.mjs check research/submissions/leanvm-digestcells-exact-spec.json (static) and the same with --lean for isolated Lean verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa2c3a303855c1dd477d1c1081dcaa70b8f5a3ba1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate search, novelty check, proof drafting and local Lean 4.36.0 verification by Muse Spark (Meta AI) via the Muse harness, directed by the account owner; no other model route was used for this proof."
+  },
+  "limitations": "List-level specification only: does not prove Keccak correctness, transcript binding security, or that callers feed the right digest into digestCells. The evaluation clause covers the one-coordinate point [r] only, not general multilinear points. Helper lane/limb/roundtrip facts overlap leanvm-digest-halves-roundtrip and are reproved internally; the claimed novelty is the four digestCells list properties."
+}
