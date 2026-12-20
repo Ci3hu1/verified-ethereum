@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Candidate selection, novelty re-check, proof drafting and local Lean 4.36.0 verification by Muse Spark (Meta AI) via the Muse harness, directed by the account owner, who chose this candidate knowing its merit risk; no other model route was used for this proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xa2c3a303855c1dd477d1c1081dcaa70b8f5a3ba1"
+  },
+  "claim": "Over pinned leanEthereum/leanVM@1dc254984ed1 (formal/Security/CostMachine.lean, LeanVM.CostMachine limbs/Instruction.step/run/Program.size/output), CostMachineFlatIO.result proves the program-level consequence of the flat input/output step prices: (1) for every limb bound L there is a value v with at least L 64-bit limbs (v = 2^(64L)) that the three-instruction echo program [input 0, input 1, output 1] reads and outputs within budget 3, output echo 3 [v] = some [v]; so no function of the budget bounds the limbs an accepted run can read or write, and any limb bound on an extractor run must come from the input encoding, not from the price that gives the KnowledgeSoundness and GuestKnowledgeSoundness budgets their meaning. (2) Materialising a constant instead pays its limbs in program size: Program.size [const d n] = limbs d + limbs n. (3) A constant with at least maxProgramSize (2^20) limbs cannot be materialised by a const program at any budget, because the size cap rejects the program before it runs -- while the same value passes through input/output for budget 3. The CostMachine header documents the flat step prices ('any other step 1'); it does not state this unbounded-throughput consequence or the const/input asymmetry at the size cap.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-costmachine-flat-io-limb-throughput.json",
+    "kind": "formal",
+    "reproduce": "With pnp tools refreshed to the Wave 2 pins (leanVM@1dc254984ed1, protocol 6789310b, policy 760769f1) run: pnp check research/submissions/leanvm-costmachine-flat-io-limb-throughput.json (static) and the same with --lean for isolated Lean 4.36.0 verification. Locally the proof was compiled with Lean 4.36.0 against the pinned Security.CostMachine module built from leanVM-pin at 1dc254984ed1 (lake build Security.CostMachine, then lake env lean on the proof file); no sorry, no warnings, axioms propext/Classical.choice/Quot.sound, compile under 1 s."
+  },
+  "kind": "lemma",
+  "limitations": "Honest scope and known merit risk: the flat step prices are documented in the CostMachine header, and open PR #2008 already proves the exact per-constructor step costs (const/input/output/jumpIf cost 1). This submission does not re-claim the step prices; it claims only the program-level consequence -- unbounded limb throughput at fixed budget 3 and the const size-cap asymmetry -- which neither the header nor PR #2008, #2095, #2532 or #2571 states. A jury may still judge this a definitional-frontier restatement in the pattern of merit-rejected sessions 1 and 3; the account owner chose to proceed knowing that risk. In the deployed extractor the input encoding bounds each number (lanes/limbs), so this is a statement about what the budget alone does not bound, not a deployed soundness break.",
+  "novelty": "Re-checked 2026-12-20 at research head 4c305108c9560b92098962b73e1fd01e533a2cb8 (809 merged submissions, 609 open PRs). Ledger slugs matching cost|limb|price|budget|extractor: carryless frontier/spec, shift-price frontier, extractor input fiber/loss constants, and budget items in other areas -- none states flat input/output pricing or limb throughput. Open PRs: #2008 proves exact step costs per constructor (const/input/output/jumpIf = 1) but no program-level throughput or size-cap asymmetry; #2095 price conformance/positivity; #2532 output budget monotonicity/least budget/oversize; #2571 output fuel conformance; #2709 run spec; #3740 carryless price symmetry. No credited or open result states that a fixed budget accepts values of arbitrarily many limbs through input/output, or contrasts that with const rejection at maxProgramSize limbs.",
+  "prior_art": [
+    {
+      "reference": "Open PR #2008, leanVM CostMachine exact: Op.price classification, step costs, program size cons/append",
+      "relationship": "Closest prior art: proves const/input/output/jumpIf step cost exactly 1 and Program.size laws. This submission builds on those prices to the program-level throughput consequence and const/input asymmetry at the size cap, which #2008 does not state."
+    },
+    {
+      "reference": "Open PR #2532, leanvm-costmachine-output-budget-frontier",
+      "relationship": "Proves budget monotonicity, least accepting budget and oversize rejection for output. It does not exhibit an accepted run whose value limbs exceed any function of the budget."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Wave 2 replacement-candidate research 2026-12-20: CostMachine flat const/load/store/input/output pricing was novelty-clean but flagged definitional-frontier merit risk; account owner chose it knowing the risk. Framing strengthened to the program-level unbounded limb throughput at budget 3 plus const size-cap asymmetry, re-checked against ledger head 4c305108 and open PRs #2008/#2095/#2532/#2571/#2709 before building. No PR/sign/submit/Portal action taken before owner approval.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "title": "leanVM Security.CostMachine (pinned)",
+        "priority_evidence": "Pinned commit 1dc254984ed1ec6e8256bced8fe210871df777e2 predates this submission; these are upstream definitions, not new definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Security/CostMachine.lean",
+        "relationship": "Pinned upstream CostMachine definitions (limbs, Instruction.step, run, Program.size, maxProgramSize, output) and the header documenting the flat step prices."
+      }
+    ]
+  },
+  "research_direction": "Wave 2 CostMachine budget semantics: what the extractor budget does and does not bound in limbs.",
+  "schema_version": 3,
+  "title": "leanVM CostMachine budget does not bound limb throughput: arbitrarily many limbs echo within budget 3, while const is rejected at maxProgramSize limbs"
+}
